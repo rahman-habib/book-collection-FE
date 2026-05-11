@@ -48,9 +48,11 @@ export default function Login() {
         position: 'relative',
         overflow: 'hidden',
       }}>
-        <Stack direction="row" spacing={1.2} alignItems="center">
+        <Stack direction="row" spacing={1.2} sx={{
+              alignItems:'center'
+            }}>
           <MenuBookIcon sx={{ color: 'secondary.main' }} />
-          <Typography variant="h6" sx={{ fontFamily: '"Fraunces", serif' }}>Stacks &amp; Spines</Typography>
+          <Typography variant="h6" sx={{ fontFamily: '"Fraunces", serif' }}>Book Collection Management System</Typography>
         </Stack>
         <Box>
           <Typography variant="h2" sx={{ fontSize: { md: '3.4rem' }, lineHeight: 1.05 }}>

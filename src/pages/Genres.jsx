@@ -8,7 +8,7 @@ import DeleteIcon from '@mui/icons-material/Delete'
 import LocalOfferIcon from '@mui/icons-material/LocalOffer'
 import api from '../api/axios'
 import { useAuth } from '../context/AuthContext'
-import { useState,useEffect } from 'react'
+import { useState, useEffect } from 'react'
 const empty = { name: '', description: '' }
 
 export default function Genres() {
@@ -56,10 +56,8 @@ export default function Genres() {
   return (
     <Box>
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'flex-end' }} spacing={2} sx={{ mb: 4 }}>
-        <Box>
-          <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2 }}>The shelves</Typography>
+        <Box sx={{ flex: 1 }}>
           <Typography variant="h3" sx={{ fontSize: { xs: '2rem', md: '2.6rem' } }}>Genres</Typography>
-          <Typography variant="body2" color="text.secondary">Categorise your collection by mood and method.</Typography>
         </Box>
         {isAdmin && (
           <Button variant="contained" color="secondary" startIcon={<AddIcon />} onClick={openCreate} data-testid="add-genre-btn">
@@ -77,7 +75,12 @@ export default function Genres() {
       ) : (
         <Grid container spacing={2}>
           {items.map((it) => (
-            <Grid item xs={12} sm={6} md={4} key={it._id || it.id}>
+            <Grid item size={{
+              xs: 12,
+              sm: 6,
+              md: 4,
+              lg: 3,
+            }} key={it._id || it.id}>
               <Card variant="outlined" sx={{ height: '100%', display: 'flex', flexDirection: 'column', transition: 'transform 200ms ease, border-color 200ms ease', '&:hover': { transform: 'translateY(-2px)', borderColor: 'secondary.main' } }} data-testid={`genre-card-${it._id || it.id}`}>
                 <CardContent sx={{ flex: 1 }}>
                   <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1, color: 'secondary.main' }}>
@@ -89,7 +92,14 @@ export default function Genres() {
                     {it.description || 'No description provided.'}
                   </Typography>
                 </CardContent>
-                <Stack direction="row" justifyContent="flex-end" sx={{ p: 1, borderTop: '1px solid', borderColor: 'divider' }}>
+                <Stack direction="row"
+                  sx={{
+                    p: 1,
+                    borderTop: '1px solid',
+                    borderColor: 'divider',
+                    width: '100%',
+                    justifyContent: 'flex-end'
+                  }}>
                   {user && (
                     <Tooltip title="Edit">
                       <IconButton size="small" onClick={() => openEdit(it)} data-testid={`edit-genre-${it._id || it.id}`}>

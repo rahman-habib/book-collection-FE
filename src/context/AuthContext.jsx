@@ -30,33 +30,37 @@ export function AuthProvider({ children }) {
       const decoded = decodeJwt(token)
       if (decoded) {
         const u = {
-          id: decoded.id || decoded._id || decoded.sub,
+          id: decoded.id,
           email: decoded.email,
           role: decoded.role || (decoded.isAdmin ? 'admin' : 'user'),
           username: decoded.username,
         }
+        console.log("user :", u)
+
         setUser(u)
         localStorage.setItem('user', JSON.stringify(u))
       }
     }
   }, [token, user])
+  console.log("user :", user)
 
   const login = async (email, password) => {
     const { data } = await api.post('/auth/login', { email, password })
-    const tk = data.token || data.accessToken
-    if (!tk) throw new Error('No token returned from /auth/login')
-    localStorage.setItem('token', tk)
-    setToken(tk)
-    const decoded = decodeJwt(tk) || {}
-    const u = data.user || {
-      id: decoded.id || decoded._id || decoded.sub,
-      email: decoded.email || email,
-      role: decoded.role || (decoded.isAdmin ? 'admin' : 'user'),
-      username: decoded.username,
+    const jwtToken = data.token || data.accessToken
+    if (!jwtToken) throw new Error('No token returned from /auth/login')
+    localStorage.setItem('token', jwtToken)
+    setToken(jwtToken)
+    const decoded = decodeJwt(jwtToken) || {}
+    console.log("decoded :", decoded)
+    const userData = data.user || {
+      id: decoded.id,
+      email: email,
+      role: decoded.role,
     }
-    localStorage.setItem('user', JSON.stringify(u))
-    setUser(u)
-    return u
+    console.log("user :", userData)
+    localStorage.setItem('user', JSON.stringify(userData))
+    setUser(userData)
+    return userData
   }
 
   const signup = async (payload) => {

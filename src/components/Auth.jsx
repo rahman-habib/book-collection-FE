@@ -9,7 +9,6 @@ import {
   CardContent,
 } from "@mui/material";
 
-// ================= LOGIN COMPONENT =================
 export function LoginForm({ onLogin }) {
   const [data, setData] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
@@ -93,7 +92,6 @@ export function LoginForm({ onLogin }) {
   );
 }
 
-// ================= SIGNUP COMPONENT =================
 export function SignupForm({ onSignup }) {
   const [data, setData] = useState({
     name: "",

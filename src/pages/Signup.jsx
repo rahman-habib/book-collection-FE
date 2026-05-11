@@ -19,7 +19,6 @@ export default function Signup() {
     setLoading(true)
     try {
       await signup(form)
-      // Auto-login after signup
       try {
         await login(form.email, form.password)
         navigate('/books', { replace: true })
@@ -50,12 +49,28 @@ export default function Signup() {
           <Stack spacing={2}>
             {err && <Alert severity="error" data-testid="signup-error">{err}</Alert>}
             <TextField
-              label="Username"
+              label="Firstname"
               fullWidth
               required
-              value={form.username}
-              onChange={onChange('username')}
-              inputProps={{ 'data-testid': 'signup-username-input' }}
+              value={form.fname}
+              onChange={onChange('fname')}
+              inputProps={{ 'data-testid': 'signup-fname-input' }}
+            />
+            <TextField
+              label="Lastname"
+              fullWidth
+              required
+              value={form.lname}
+              onChange={onChange('lname')}
+              inputProps={{ 'data-testid': 'signup-lname-input' }}
+            />
+            <TextField
+              label="Fullname"
+              fullWidth
+              required
+              value={form.fullname}
+              onChange={onChange('fullname')}
+              inputProps={{ 'data-testid': 'signup-fullname-input' }}
             />
             <TextField
               label="Email"

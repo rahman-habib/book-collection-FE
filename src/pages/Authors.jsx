@@ -9,7 +9,7 @@ import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import api from '../api/axios'
 import { useAuth } from '../context/AuthContext'
-import { useState,useEffect,useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 const empty = { name: '', bio: '' }
 
 export default function Authors() {
@@ -60,11 +60,9 @@ export default function Authors() {
 
   return (
     <Box>
-      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'flex-end' }} spacing={2} sx={{ mb: 4 }}>
-        <Box>
-          <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2 }}>The makers</Typography>
+      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'center' }} spacing={2} sx={{ mb: 4 }}>
+        <Box sx={{flex:1}}>
           <Typography variant="h3" sx={{ fontSize: { xs: '2rem', md: '2.6rem' } }}>Authors</Typography>
-          <Typography variant="body2" color="text.secondary">Voices behind the volumes.</Typography>
         </Box>
         {canCreate && (
           <Button variant="contained" color="secondary" startIcon={<AddIcon />} onClick={openCreate} data-testid="add-author-btn">
@@ -94,7 +92,7 @@ export default function Authors() {
                 {items.map((it) => (
                   <TableRow key={it._id || it.id} hover data-testid={`author-row-${it._id || it.id}`}>
                     <TableCell sx={{ fontFamily: '"Fraunces", serif', fontWeight: 600 }}>{it.name}</TableCell>
-                    <TableCell sx={{ color: 'text.secondary' }}>{(it.bio || '—').slice(0, 140)}</TableCell>
+                    <TableCell sx={{ color: 'text.secondary' }}>{(it.bio || 'N/A').slice(0, 140)}</TableCell>
                     <TableCell align="right">
                       {canEdit && (
                         <Tooltip title="Edit">

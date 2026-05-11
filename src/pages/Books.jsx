@@ -9,7 +9,7 @@ import EditIcon from '@mui/icons-material/Edit'
 import DeleteIcon from '@mui/icons-material/Delete'
 import api from '../api/axios'
 import { useAuth } from '../context/AuthContext'
-import { useState,useEffect,useMemo } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 
 const emptyForm = { title: '', author: '', genre: '', publishedYear: '', description: '' }
 
@@ -104,11 +104,9 @@ export default function Books() {
   return (
     <Box>
       <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ sm: 'flex-end' }} spacing={2} sx={{ mb: 4 }}>
-        <Box>
-          <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2 }}>The shelf</Typography>
+        <Box sx={{flex:1}}>
           <Typography variant="h3" sx={{ fontSize: { xs: '2rem', md: '2.6rem' } }}>Books</Typography>
-          <Typography variant="body2" color="text.secondary">Browse, add and curate every volume in your collection.</Typography>
-        </Box>
+        </Box >
         {isAdmin && (
           <Button variant="contained" color="secondary" startIcon={<AddIcon />} onClick={openCreate} data-testid="add-book-btn">
             Add book
@@ -149,7 +147,8 @@ export default function Books() {
                       <TableCell sx={{ fontFamily: '"Fraunces", serif', fontWeight: 600 }}>{b.title}</TableCell>
                       <TableCell>{aName}</TableCell>
                       <TableCell><Chip label={gName} size="small" variant="outlined" /></TableCell>
-                      <TableCell>{b.publishedYear || b.year || '—'}</TableCell>
+                      <TableCell>{b.publishedYear || b.year || 'N/A'}</TableCell>
+
                       <TableCell align="right">
                         {isAdmin ? (
                           <>
@@ -191,7 +190,6 @@ export default function Books() {
               {genres.map((g) => (<MenuItem key={g._id || g.id} value={g._id || g.id}>{g.name}</MenuItem>))}
             </TextField>
             <TextField label="Published year" type="number" value={form.publishedYear} onChange={(e) => setForm({ ...form, publishedYear: e.target.value })} inputProps={{ 'data-testid': 'book-year-input' }} />
-            <TextField label="Description" multiline minRows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} inputProps={{ 'data-testid': 'book-description-input' }} />
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>

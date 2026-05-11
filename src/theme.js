@@ -1,7 +1,6 @@
 
 import { createTheme } from "@mui/material/styles";
 
-// Warm, library-inspired theme: cream background, deep ink, terracotta accent
 const theme = createTheme({
   palette: {
     mode: 'light',
